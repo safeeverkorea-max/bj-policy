@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Authorization Complete / 인증 완료 — BJ International Listing</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #1a1d21;
+    --muted: #5b6470;
+    --line: #e3e6ea;
+    --accent: #1d4ed8;
+    --ok: #15803d;
+    --okbg: #ecfdf3;
+    --okline: #b7e4c7;
+    --warn: #92400e;
+    --warnbg: #fffbeb;
+    --warnline: #f5d48a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.7;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 20px 56px;
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .back:hover { text-decoration: underline; }
+  article {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 30px;
+  }
+  .eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  h1 {
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  .sub {
+    color: var(--muted);
+    margin: 0 0 22px;
+    font-size: 15px;
+  }
+  #status {
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  #status.ok { background: var(--okbg); border-color: var(--okline); color: var(--ok); }
+  #status.missing { background: var(--warnbg); border-color: var(--warnline); color: var(--warn); }
+  .btn {
+    display: inline-block;
+    appearance: none;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    padding: 11px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    margin: 0 0 8px;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { filter: brightness(0.95); }
+  #copied {
+    font-size: 14px;
+    color: var(--ok);
+    min-height: 1.4em;
+    margin: 0 0 18px;
+  }
+  .section { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .section h2 { font-size: 19px; margin: 0 0 10px; }
+  ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 9px;
+    padding: 13px 15px;
+    font-size: 13.5px;
+    overflow-x: auto;
+    margin: 8px 0 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  code.inline {
+    background: #f0f2f5;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-size: 0.92em;
+  }
+  .note {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 14px 0 0;
+  }
+  footer {
+    margin-top: 24px;
+    font-size: 13.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    article { padding: 24px 18px; }
+    pre { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">&larr; Home</a>
+  <article>
+    <p class="eyebrow">BJ International Listing</p>
+    <h1>Authorization Complete · 인증 완료</h1>
+    <p class="sub">eBay OAuth · eBay seller account: <strong>samsungsolar</strong></p>
+
+    <div id="status" role="status" aria-live="polite">Checking the address bar… / 주소창을 확인하는 중…</div>
+
+    <button type="button" class="btn" id="copyBtn">Copy URL / 주소 복사</button>
+    <p id="copied" aria-live="polite"></p>
+
+    <div class="section">
+      <h2>English</h2>
+      <p>Authorization succeeded. eBay has redirected your browser to this page with a one-time authorization code in the address bar (the URL contains <code class="inline">?code=...</code>).</p>
+      <ol>
+        <li>Press <strong>Copy URL / 주소 복사</strong> above (or copy the full URL manually from the browser's address bar).</li>
+        <li>On the operator's local computer, paste it into the <code class="inline">bj-listing-tool</code> command below.</li>
+        <li>After the token is saved, you may close this page.</li>
+      </ol>
+<pre>python bj_listing.py ebay-token "&lt;FULL_BROWSER_URL&gt;"</pre>
+      <p class="note">This page runs entirely in your browser. Nothing is sent anywhere, and the authorization code is not shown or stored on this page.</p>
+    </div>
+
+    <div class="section">
+      <h2>한국어</h2>
+      <p>인증이 완료되었습니다. eBay가 브라우저를 이 페이지로 이동시켰으며, 주소창의 URL에는 일회용 인증 코드(<code class="inline">?code=...</code>)가 포함되어 있습니다.</p>
+      <ol>
+        <li>위의 <strong>Copy URL / 주소 복사</strong> 버튼을 누르거나, 브라우저 주소창의 전체 주소를 직접 복사합니다.</li>
+        <li>운영 중인 PC에서 아래 명령의 따옴표 안에 붙여넣어 실행합니다.</li>
+        <li>토큰이 저장되면 이 페이지를 닫아도 됩니다.</li>
+      </ol>
+<pre>python bj_listing.py ebay-token "&lt;주소창 전체 URL&gt;"</pre>
+      <p class="note">이 페이지는 브라우저 안에서만 동작합니다. 어떤 정보도 외부로 전송되지 않으며, 인증 코드는 화면에 표시되거나 이 페이지에 저장되지 않습니다.</p>
+    </div>
+  </article>
+  <footer>
+    <p>Effective / Updated: December 29, 2026 · BJ International · <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var params = new URLSearchParams(window.location.search);
+  var hasCode = params.has("code") && params.get("code") !== "";
+  var statusEl = document.getElementById("status");
+  var copyBtn = document.getElementById("copyBtn");
+  var copiedEl = document.getElementById("copied");
+
+  if (hasCode) {
+    statusEl.className = "ok";
+    statusEl.textContent = "✓ Authorization code found in the address bar. / 주소창에서 인증 코드가 확인되었습니다.";
+  } else {
+    statusEl.className = "missing";
+    statusEl.textContent = "No authorization code (?code=) was found in this page's address. / 이 페이지 주소에서 인증 코드(?code=)를 찾지 못했습니다.";
+  }
+
+  function showCopied(ok) {
+    copiedEl.textContent = ok
+      ? "URL copied to clipboard. Paste it into the local command. / URL이 클립보드에 복사되었습니다. 로컬 명령에 붙여넣으세요."
+      : "Could not copy automatically — please copy the URL from the address bar. / 자동 복사에 실패했습니다. 주소창에서 직접 복사해 주세요.";
+    window.setTimeout(function () { copiedEl.textContent = ""; }, 4000);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        showCopied(true);
+      }, function () {
+        showCopied(fallbackCopy(url));
+      });
+    } else {
+      showCopied(fallbackCopy(url));
+    }
+  });
+})();
+</script>
+</body>
+</html>
